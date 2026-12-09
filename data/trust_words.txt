@@ -1,0 +1,8 @@
+# Starter trust-word list. Placeholder until confirmed.
+login
+signin
+secure
+account
+verify
+update
+support
