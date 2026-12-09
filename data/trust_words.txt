@@ -4,5 +4,3 @@ signin
 secure
 account
 verify
-update
-support

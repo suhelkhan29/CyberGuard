@@ -63,3 +63,10 @@ def test_default_brand_file_loads():
 
 def test_run_returns_two_checks():
     assert len(run_lookalike_checks("https://example.com")) == 2
+
+def test_default_trust_words_exclude_common_words():
+    from backend.lookalike import DEFAULT_TRUST_WORDS_FILE, load_list
+
+    words = load_list(DEFAULT_TRUST_WORDS_FILE)
+    assert "update" not in words
+    assert "support" not in words

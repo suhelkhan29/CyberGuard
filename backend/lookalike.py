@@ -53,7 +53,7 @@ def load_list(path) -> list[str]:
 
 def check_typosquatting(url: str, brands: list[str]) -> CheckResult:
     host = urlparse(url).hostname or ""
-    domain = tldextract.extract(host).registered_domain
+    domain = tldextract.extract(host).top_domain_under_public_suffix
     if not domain:
         return CheckResult("typosquatting", False, "No domain name to compare.")
     if not brands:
