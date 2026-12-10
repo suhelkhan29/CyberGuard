@@ -1,8 +1,11 @@
 import logging
 from urllib.parse import urlparse
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from pydantic import BaseModel, field_validator
+
+from backend.analyzer import analyze_url
+from backend.cache import FeedCache
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("cyberguard")
@@ -31,12 +34,12 @@ class AnalyzeResponse(BaseModel):
 
 
 @app.post("/api/analyze/url", response_model=AnalyzeResponse)
-def analyze_url(request: AnalyzeRequest) -> AnalyzeResponse:
+def analyze_endpoint(request: AnalyzeRequest) -> AnalyzeResponse:
     log.info("Analyzing URL: %s", request.url)
-    # Placeholder: real checks are added in Phases 2 to 6.
+    result = analyze_url(request.url, cache=FeedCache())
     return AnalyzeResponse(
         url=request.url,
-        score=0,
-        verdict="Unknown",
-        reasons=["Analysis not yet implemented"],
+        score=result.score,
+        verdict=result.verdict,
+        reasons=list(result.reasons),
     )

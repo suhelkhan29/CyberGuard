@@ -2,8 +2,9 @@
 
 Status meanings (used by the scoring in Phase 6):
   valid          trusted, matches the host, not expired
-  invalid        verification failed (wrong host, untrusted issuer, expired)
-  unknown        could not check (timeout, DNS failure, connection refused)
+  invalid        clear evidence of a problem (wrong host name, expired, self-signed)
+  unknown        could not verify (timeout, DNS failure, connection refused, or the
+                 certificate chain could not be built on this computer)
   not_applicable URL is not HTTPS, so there is no certificate to check
 """
 import socket
@@ -47,6 +48,22 @@ def _days_until_expiry(cert: dict, now: Optional[float] = None) -> int:
     return int((expires - now) // SECONDS_PER_DAY)
 
 
+def _classify_verify_error(message: str) -> TLSResult:
+    """Only treat a failure as 'invalid' when the evidence is clear."""
+    if "hostname" in message:
+        return TLSResult("invalid", "The certificate was issued for a different host name.")
+    if "expired" in message:
+        return TLSResult("invalid", "The certificate has expired.")
+    if "self-signed" in message or "self signed" in message:
+        return TLSResult("invalid", "The certificate is self-signed, so no trusted authority issued it.")
+    # Missing or unbuildable chain: this computer could not confirm the issuer.
+    # It is not proof of a problem, so it is reported as unknown.
+    return TLSResult(
+        "unknown",
+        "The certificate chain could not be checked on this computer, so the certificate could not be verified. This is not proof of a problem.",
+    )
+
+
 def check_tls(
     url: str,
     fetcher: Callable[[str], dict] = fetch_certificate,
@@ -63,13 +80,7 @@ def check_tls(
         cert = fetcher(host)
     except ssl.SSLCertVerificationError as error:
         message = (getattr(error, "verify_message", None) or str(error)).lower()
-        if "hostname" in message:
-            reason = "The certificate was issued for a different host name."
-        elif "expired" in message:
-            reason = "The certificate has expired."
-        else:
-            reason = "The certificate could not be verified (untrusted issuer or broken chain)."
-        return TLSResult("invalid", reason)
+        return _classify_verify_error(message)
     except (socket.timeout, TimeoutError):
         return TLSResult("unknown", "The server did not answer in time, so the certificate could not be checked.")
     except socket.gaierror:

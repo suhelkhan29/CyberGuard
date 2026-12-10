@@ -45,8 +45,14 @@ def test_hostname_mismatch_is_invalid():
     assert "different host name" in result.reason
 
 
-def test_untrusted_chain_is_invalid():
+def test_missing_intermediate_is_unknown_not_invalid():
     result = check_tls("https://example.com", fetcher=raises(verify_error("unable to get local issuer certificate")), now=NOW)
+    assert result.status == "unknown"
+    assert "not proof of a problem" in result.reason
+
+
+def test_self_signed_is_invalid():
+    result = check_tls("https://example.com", fetcher=raises(verify_error("self-signed certificate in certificate chain")), now=NOW)
     assert result.status == "invalid"
 
 
