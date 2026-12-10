@@ -1,0 +1,24 @@
+body {
+  font-family: Segoe UI, Arial, sans-serif;
+  width: 360px;
+  margin: 0;
+  padding: 12px 14px;
+  color: #222;
+}
+h1 { font-size: 18px; margin: 0 0 8px; }
+.site { font-size: 12px; color: #666; word-break: break-all; }
+.hidden { display: none; }
+.verdict {
+  font-size: 20px;
+  font-weight: bold;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: #fff;
+  text-align: center;
+}
+.verdict.safe { background: #2e7d32; }
+.verdict.caution { background: #ef6c00; }
+.verdict.suspicious { background: #c62828; }
+.score { margin: 6px 0; font-size: 14px; }
+ul { padding-left: 18px; font-size: 13px; }
+li { margin-bottom: 6px; }
