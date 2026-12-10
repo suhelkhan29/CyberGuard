@@ -1,0 +1,14 @@
+group,url,expected
+
+feed_listed,https://raw.githubusercontent.com/Matarwy/online-auction-system/refs/heads/main/public/fonts/fa-solid-500.woff2,Suspicious
+feed_listed,https://raw.githubusercontent.com/Ikechukwu-Unegbu/class-to-netlify/refs/heads/main/init,Suspicious
+feed_listed,https://raw.githubusercontent.com/LiaqatHanjra/moviaHub/refs/heads/main/init,Suspicious
+feed_listed,https://raw.githubusercontent.com/MTS-Services/chuckdudley_laravel/refs/heads/main/vite.config.ts,Suspicious
+feed_listed,https://raw.githubusercontent.com/SyedHassamJan/TDD_D-D_Discord_Campaign/refs/heads/main/utils/session.py,Suspicious
+feed_listed,https://raw.githubusercontent.com/GEEKYFOCUS/canvaDemo/refs/heads/main/init,Suspicious
+feed_listed,https://raw.githubusercontent.com/GEEKYFOCUS/canvaDemo/refs/heads/main/init,Suspicious
+feed_listed,https://raw.githubusercontent.com/blackboxai-deploy/vibe-1757688348380/refs/heads/main/init,Suspicious
+feed_listed,https://raw.githubusercontent.com/Rohit-Dhaka/Fitness-Myths/refs/heads/main/init,Suspicious
+feed_listed,https://raw.githubusercontent.com/gradaom/amber-web-game/refs/heads/main/init,Suspicious
+feed_listed,https://raw.githubusercontent.com/RabeyaAkter78/khana-pina-client/refs/heads/main/postcss.config.js,Suspicious
+feed_listed,https://raw.githubusercontent.com/RabeyaAkter78/khana-pina-client/refs/heads/main/postcss.config.js,Suspicious

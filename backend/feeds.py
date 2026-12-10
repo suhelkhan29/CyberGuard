@@ -169,15 +169,14 @@ def phishtank_lookup(url: str, username: str, app_key: Optional[str] = None, pos
 
 # ---------- Chain ----------
 def default_providers() -> list:
-    """Build the chain from the keys in .env. Feeds without a key are left out."""
-    providers = []
+    """Order: free local feed first, then keyed feeds. Feeds without a key are left out."""
+    providers = [("OpenPhish", openphish_lookup)]
     urlhaus_key = os.getenv("URLHAUS_AUTH_KEY")
     if urlhaus_key:
         providers.append(("URLhaus", partial(urlhaus_lookup, auth_key=urlhaus_key)))
     vt_key = os.getenv("VIRUSTOTAL_API_KEY")
     if vt_key:
         providers.append(("VirusTotal", partial(virustotal_lookup, api_key=vt_key)))
-    providers.append(("OpenPhish", openphish_lookup))
     username = os.getenv("PHISHTANK_USERNAME")
     if os.getenv("ENABLE_PHISHTANK") == "1" and username:
         providers.append(("PhishTank", partial(phishtank_lookup, username=username,
@@ -195,7 +194,7 @@ def _dict_to_verdict(data: dict) -> FeedVerdict:
                        tuple(FeedResult(**item) for item in data["tried"]), from_cache=True)
 
 
-def run_chain(url: str, providers, mode: str = FIRST_ANSWER,
+def run_chain(url: str, providers, mode: str = FIRST_LISTING,
               cache: Optional[FeedCache] = None, now: Optional[float] = None) -> FeedVerdict:
     if cache is not None:
         cached = cache.get(url, now)

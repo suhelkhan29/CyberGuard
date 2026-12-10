@@ -229,4 +229,12 @@ def test_default_providers_follow_env(monkeypatch):
     monkeypatch.delenv("VIRUSTOTAL_API_KEY", raising=False)
     monkeypatch.delenv("ENABLE_PHISHTANK", raising=False)
     names = [name for name, _ in default_providers()]
-    assert names == ["URLhaus", "OpenPhish"]
+    assert names == ["OpenPhish", "URLhaus"]
+
+def test_default_mode_keeps_checking_after_not_listed():
+    calls = []
+    providers = [("URLhaus", recorder(calls, "URLhaus", NOT_LISTED)),
+                 ("OpenPhish", recorder(calls, "OpenPhish", LISTED))]
+    verdict = run_chain("https://x.example", providers)
+    assert verdict.status == LISTED
+    assert calls == ["URLhaus", "OpenPhish"]
