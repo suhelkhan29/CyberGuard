@@ -28,23 +28,23 @@ feed_listed,https://raw.githubusercontent.com/Rohit-Dhaka/Fitness-Myths/refs/hea
 feed_listed,https://raw.githubusercontent.com/gradaom/amber-web-game/refs/heads/main/init,Suspicious,Safe,0,no,No risk signals found.
 feed_listed,https://raw.githubusercontent.com/RabeyaAkter78/khana-pina-client/refs/heads/main/postcss.config.js,Suspicious,Safe,0,no,No risk signals found.
 feed_listed,https://raw.githubusercontent.com/RabeyaAkter78/khana-pina-client/refs/heads/main/postcss.config.js,Suspicious,Safe,0,no,No risk signals found.
-openphish_heuristic,https://scotia-csausa-uat.castineapps.com/auth/login/local,Suspicious,Safe,0,no,No risk signals found.
-openphish_heuristic,https://scotia-csausa-uat.castineapps.com/auth/login/?1=%2Fauth%2Flogin,Suspicious,Safe,0,no,No risk signals found.
-openphish_heuristic,https://airbnb-next-mongodb.vercel.app/,Suspicious,Safe,0,no,No risk signals found.
-openphish_heuristic,https://id1090.business-manage-agency.com/,Suspicious,Safe,10,no,The domain name contains 2 hyphens. Phishing sites often join words like 'secure-login' to look official.
-openphish_heuristic,http://lovefive-facebook.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://microsoftwordob.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://idmsa.appleid-verify.cloud/,Suspicious,Caution,45,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://appleid.appleid-verify.cloud/,Suspicious,Caution,45,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://facebookloginreview.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://ebay-phone-number.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://facebook-alpha.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://ly-facebook.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://xfinityteamhelper.weebly.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://berbagi-facebook.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://teachschool.up.railway.app/wp-content/plugins/Seurnation/seur/page/index.php/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://facebook-rus.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://facebookloginpage2.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://facebooklogincc.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://instagramlogin99.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
-openphish_heuristic,http://instagram-login.hashnode.dev/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,https://scotia-csausa-uat.castineapps.com/auth/login/local,Suspicious,Safe,0,no,No risk signals found.
+openphish_feed,https://scotia-csausa-uat.castineapps.com/auth/login/?1=%2Fauth%2Flogin,Suspicious,Safe,0,no,No risk signals found.
+openphish_feed,https://airbnb-next-mongodb.vercel.app/,Suspicious,Safe,0,no,No risk signals found.
+openphish_feed,https://id1090.business-manage-agency.com/,Suspicious,Safe,10,no,The domain name contains 2 hyphens. Phishing sites often join words like 'secure-login' to look official.
+openphish_feed,http://lovefive-facebook.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://microsoftwordob.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://idmsa.appleid-verify.cloud/,Suspicious,Caution,45,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://appleid.appleid-verify.cloud/,Suspicious,Caution,45,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://facebookloginreview.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://ebay-phone-number.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://facebook-alpha.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://ly-facebook.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://xfinityteamhelper.weebly.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://berbagi-facebook.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://teachschool.up.railway.app/wp-content/plugins/Seurnation/seur/page/index.php/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://facebook-rus.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://facebookloginpage2.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://facebooklogincc.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://instagramlogin99.blogspot.com/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."
+openphish_feed,http://instagram-login.hashnode.dev/,Suspicious,Safe,15,no,"The site uses HTTP, so anything you type is sent without encryption."

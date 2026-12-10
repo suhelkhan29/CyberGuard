@@ -84,6 +84,12 @@ def test_virustotal_flagged_is_listed():
     get = lambda *a, **k: FakeResponse(200, body)
     assert virustotal_lookup("https://bad.example", "key", get=get).status == LISTED
 
+def test_virustotal_single_vendor_is_not_listed():
+    body = {"data": {"attributes": {"last_analysis_stats": {"malicious": 1, "harmless": 70}}}}
+    get = lambda *a, **k: FakeResponse(200, body)
+    result = virustotal_lookup("https://maybe.example", "key", get=get)
+    assert result.status == NOT_LISTED
+    assert "below the 3-vendor threshold" in result.reason
 
 def test_virustotal_clean_is_not_listed():
     body = {"data": {"attributes": {"last_analysis_stats": {"malicious": 0, "harmless": 70}}}}

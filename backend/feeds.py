@@ -84,7 +84,7 @@ def virustotal_url_id(url: str) -> str:
     """VirusTotal v3 identifies a URL by its URL-safe base64 encoding, without '=' padding."""
     return base64.urlsafe_b64encode(url.encode()).decode().rstrip("=")
 
-
+VT_MIN_VENDORS = 3  # one or two vendor flags are often false positives, so they don't count as listed
 def virustotal_lookup(url: str, api_key: str, get=httpx.get) -> FeedResult:
     name = "VirusTotal"
     try:
@@ -104,8 +104,11 @@ def virustotal_lookup(url: str, api_key: str, get=httpx.get) -> FeedResult:
     except (ValueError, KeyError, TypeError):
         return FeedResult(name, UNAVAILABLE, "VirusTotal returned an unreadable response")
     malicious = stats.get("malicious", 0)
-    if malicious > 0:
+    if malicious >= VT_MIN_VENDORS:
         return FeedResult(name, LISTED, f"{malicious} security vendors flag this URL as malicious")
+    if malicious > 0:
+        return FeedResult(name, NOT_LISTED,
+                          f"only {malicious} vendor(s) flag this URL, below the {VT_MIN_VENDORS}-vendor threshold")
     return FeedResult(name, NOT_LISTED, "VirusTotal has a report and no vendor flags this URL")
 
 
