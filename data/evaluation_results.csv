@@ -28,23 +28,23 @@ feed_listed,https://raw.githubusercontent.com/Rohit-Dhaka/Fitness-Myths/refs/hea
 feed_listed,https://raw.githubusercontent.com/gradaom/amber-web-game/refs/heads/main/init,Suspicious,Suspicious,100,yes,URLhaus lists this URL as malicious
 feed_listed,https://raw.githubusercontent.com/RabeyaAkter78/khana-pina-client/refs/heads/main/postcss.config.js,Suspicious,Suspicious,100,yes,URLhaus lists this URL as malicious
 feed_listed,https://raw.githubusercontent.com/RabeyaAkter78/khana-pina-client/refs/heads/main/postcss.config.js,Suspicious,Suspicious,100,yes,URLhaus lists this URL as malicious
-openphish_feed,https://scotia-csausa-uat.castineapps.com/auth/login/local,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,https://scotia-csausa-uat.castineapps.com/auth/login/?1=%2Fauth%2Flogin,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,https://airbnb-next-mongodb.vercel.app/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,https://id1090.business-manage-agency.com/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://lovefive-facebook.blogspot.com/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://microsoftwordob.blogspot.com/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://idmsa.appleid-verify.cloud/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://appleid.appleid-verify.cloud/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://facebookloginreview.blogspot.com/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://ebay-phone-number.blogspot.com/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://facebook-alpha.blogspot.com/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://ly-facebook.blogspot.com/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://xfinityteamhelper.weebly.com/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://berbagi-facebook.blogspot.com/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://teachschool.up.railway.app/wp-content/plugins/Seurnation/seur/page/index.php/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://facebook-rus.blogspot.com/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://facebookloginpage2.blogspot.com/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://facebooklogincc.blogspot.com/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://instagramlogin99.blogspot.com/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
-openphish_feed,http://instagram-login.hashnode.dev/,Suspicious,Suspicious,100,yes,OpenPhish lists this URL as phishing
+openphish_feed,https://scotia-csausa-uat.castineapps.com/auth/login/local,Suspicious,Suspicious,100,yes,16 security vendors flag this URL as malicious
+openphish_feed,https://scotia-csausa-uat.castineapps.com/auth/login/?1=%2Fauth%2Flogin,Suspicious,Suspicious,100,yes,15 security vendors flag this URL as malicious
+openphish_feed,https://airbnb-next-mongodb.vercel.app/,Suspicious,Suspicious,100,yes,21 security vendors flag this URL as malicious
+openphish_feed,https://id1090.business-manage-agency.com/,Suspicious,Suspicious,100,yes,18 security vendors flag this URL as malicious
+openphish_feed,http://lovefive-facebook.blogspot.com/,Suspicious,Suspicious,100,yes,18 security vendors flag this URL as malicious
+openphish_feed,http://microsoftwordob.blogspot.com/,Suspicious,Suspicious,100,yes,17 security vendors flag this URL as malicious
+openphish_feed,http://idmsa.appleid-verify.cloud/,Suspicious,Suspicious,100,yes,17 security vendors flag this URL as malicious
+openphish_feed,http://appleid.appleid-verify.cloud/,Suspicious,Suspicious,100,yes,17 security vendors flag this URL as malicious
+openphish_feed,http://facebookloginreview.blogspot.com/,Suspicious,Suspicious,100,yes,18 security vendors flag this URL as malicious
+openphish_feed,http://ebay-phone-number.blogspot.com/,Suspicious,Suspicious,100,yes,21 security vendors flag this URL as malicious
+openphish_feed,http://facebook-alpha.blogspot.com/,Suspicious,Suspicious,100,yes,18 security vendors flag this URL as malicious
+openphish_feed,http://ly-facebook.blogspot.com/,Suspicious,Suspicious,100,yes,19 security vendors flag this URL as malicious
+openphish_feed,http://xfinityteamhelper.weebly.com/,Suspicious,Suspicious,100,yes,21 security vendors flag this URL as malicious
+openphish_feed,http://berbagi-facebook.blogspot.com/,Suspicious,Suspicious,100,yes,20 security vendors flag this URL as malicious
+openphish_feed,http://teachschool.up.railway.app/wp-content/plugins/Seurnation/seur/page/index.php/,Suspicious,Suspicious,100,yes,19 security vendors flag this URL as malicious
+openphish_feed,http://facebook-rus.blogspot.com/,Suspicious,Suspicious,100,yes,18 security vendors flag this URL as malicious
+openphish_feed,http://facebookloginpage2.blogspot.com/,Suspicious,Suspicious,100,yes,20 security vendors flag this URL as malicious
+openphish_feed,http://facebooklogincc.blogspot.com/,Suspicious,Suspicious,100,yes,21 security vendors flag this URL as malicious
+openphish_feed,http://instagramlogin99.blogspot.com/,Suspicious,Suspicious,100,yes,21 security vendors flag this URL as malicious
+openphish_feed,http://instagram-login.hashnode.dev/,Suspicious,Suspicious,100,yes,13 security vendors flag this URL as malicious
