@@ -12,8 +12,6 @@ function showResult(data) {
   verdict.textContent = data.verdict;
   verdict.className = "verdict " + data.verdict.toLowerCase();
 
-  document.getElementById("score").textContent = `Risk score: ${data.score} / 100`;
-
   const list = document.getElementById("reasons");
   list.innerHTML = "";
   for (const reason of data.reasons) {

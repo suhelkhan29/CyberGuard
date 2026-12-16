@@ -1,11 +1,8 @@
 """Measure how often the analyzer gives the expected verdict on the labelled test sets.
 
 Run from the project root:
-  python scripts\\evaluate.py              full system, feeds on
+  python scripts\\evaluate.py              full system (feeds on)
   python scripts\\evaluate.py --no-feeds   our own checks only (feeds report 'not listed')
-
---no-feeds isolates the structure, lookalike and certificate checks. The feeds report
-'not listed', so the 'never Safe without a feed answer' rule does not apply.
 """
 import csv
 import sys
@@ -31,7 +28,6 @@ def load_rows():
     rows = []
     for path in TEST_FILES:
         if path.exists():
-            # utf-8-sig also reads files saved by Windows PowerShell, which may add a byte-order mark
             with path.open(encoding="utf-8-sig", newline="") as handle:
                 rows.extend(csv.DictReader(line for line in handle if line.strip() and not line.startswith("#")))
     return rows
@@ -39,7 +35,7 @@ def load_rows():
 
 def main():
     no_feeds = "--no-feeds" in sys.argv
-    output = ROOT / "data" / ("evaluation_no_feeds.csv" if no_feeds else "evaluation_results.csv")
+    output = ROOT / "data" / ("evaluation_no_feeds.csv" if no_feeds else "evaluation_tier_results.csv")
     mode = "own checks only (no feeds)" if no_feeds else "full system (feeds on)"
 
     rows = load_rows()
@@ -53,18 +49,17 @@ def main():
         if no_feeds:
             result = analyze_url(row["url"], providers=NO_FEEDS)
         else:
-            result = analyze_url(row["url"])  # no cache, so every run uses the live feeds
+            result = analyze_url(row["url"])
         correct = result.verdict == row["expected"]
         results.append({
             "group": row["group"],
             "url": row["url"],
             "expected": row["expected"],
             "got": result.verdict,
-            "score": result.score,
             "correct": "yes" if correct else "no",
             "top_reason": result.reasons[0] if result.reasons else "",
         })
-        print(f"{'OK  ' if correct else 'MISS'} {row['group']:<17} {result.verdict:<11} {result.score:>3}  {row['url']}")
+        print(f"{'OK  ' if correct else 'MISS'} {row['group']:<17} {result.verdict:<11} {row['url']}")
 
     with output.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(results[0].keys()))

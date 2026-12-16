@@ -1,0 +1,50 @@
+group,url,expected,got,correct,top_reason
+legitimate,https://www.google.com/,Safe,Safe,yes,No risk signals found.
+legitimate,https://github.com/,Safe,Safe,yes,No risk signals found.
+legitimate,https://en.wikipedia.org/,Safe,Safe,yes,No risk signals found.
+legitimate,https://www.microsoft.com/,Safe,Safe,yes,No risk signals found.
+legitimate,https://www.amazon.com/,Safe,Safe,yes,No risk signals found.
+legitimate,https://www.paypal.com/,Safe,Safe,yes,No risk signals found.
+legitimate,https://example.com/,Safe,Safe,yes,"The certificate chain could not be checked on this computer, so the certificate could not be verified. This is not proof of a problem."
+plain_http,http://example.com/,Safe,Safe,yes,"The site uses HTTP, so anything you type is sent without encryption."
+typosquat,https://goog1e.com/,Suspicious,Suspicious,yes,The domain goog1e.com looks very similar to google.com (similarity 0.90). Attackers register near-identical names to fool people.
+typosquat,https://paypa1.com/,Suspicious,Suspicious,yes,10 security vendors flag this URL as malicious
+typosquat,https://amaz0n.com/,Suspicious,Suspicious,yes,The domain amaz0n.com looks very similar to amazon.com (similarity 0.90). Attackers register near-identical names to fool people.
+typosquat,https://faceb00k.com/,Suspicious,Suspicious,yes,11 security vendors flag this URL as malicious
+combosquat,https://google-login.com/,Suspicious,Suspicious,yes,7 security vendors flag this URL as malicious
+combosquat,https://paypal-secure.com/,Suspicious,Suspicious,yes,8 security vendors flag this URL as malicious
+combosquat,https://apple-verify.com/,Suspicious,Suspicious,yes,13 security vendors flag this URL as malicious
+raw_ip,http://192.168.0.1/login,Caution,Caution,yes,"The address is a number (192.168.0.1), not a domain name. Legitimate sites rarely do this."
+at_symbol,https://paypal.com@evil.example/login,Caution,Caution,yes,"The address contains '@'. Browsers ignore everything before it, so the link may lead to a different site than it appears to."
+feed_listed,https://raw.githubusercontent.com/Matarwy/online-auction-system/refs/heads/main/public/fonts/fa-solid-500.woff2,Suspicious,Suspicious,yes,URLhaus lists this URL as malicious
+feed_listed,https://raw.githubusercontent.com/Ikechukwu-Unegbu/class-to-netlify/refs/heads/main/init,Suspicious,Suspicious,yes,URLhaus lists this URL as malicious
+feed_listed,https://raw.githubusercontent.com/LiaqatHanjra/moviaHub/refs/heads/main/init,Suspicious,Suspicious,yes,URLhaus lists this URL as malicious
+feed_listed,https://raw.githubusercontent.com/MTS-Services/chuckdudley_laravel/refs/heads/main/vite.config.ts,Suspicious,Suspicious,yes,URLhaus lists this URL as malicious
+feed_listed,https://raw.githubusercontent.com/SyedHassamJan/TDD_D-D_Discord_Campaign/refs/heads/main/utils/session.py,Suspicious,Suspicious,yes,URLhaus lists this URL as malicious
+feed_listed,https://raw.githubusercontent.com/GEEKYFOCUS/canvaDemo/refs/heads/main/init,Suspicious,Suspicious,yes,URLhaus lists this URL as malicious
+feed_listed,https://raw.githubusercontent.com/GEEKYFOCUS/canvaDemo/refs/heads/main/init,Suspicious,Suspicious,yes,URLhaus lists this URL as malicious
+feed_listed,https://raw.githubusercontent.com/blackboxai-deploy/vibe-1757688348380/refs/heads/main/init,Suspicious,Suspicious,yes,URLhaus lists this URL as malicious
+feed_listed,https://raw.githubusercontent.com/Rohit-Dhaka/Fitness-Myths/refs/heads/main/init,Suspicious,Suspicious,yes,URLhaus lists this URL as malicious
+feed_listed,https://raw.githubusercontent.com/gradaom/amber-web-game/refs/heads/main/init,Suspicious,Suspicious,yes,URLhaus lists this URL as malicious
+feed_listed,https://raw.githubusercontent.com/RabeyaAkter78/khana-pina-client/refs/heads/main/postcss.config.js,Suspicious,Suspicious,yes,URLhaus lists this URL as malicious
+feed_listed,https://raw.githubusercontent.com/RabeyaAkter78/khana-pina-client/refs/heads/main/postcss.config.js,Suspicious,Suspicious,yes,URLhaus lists this URL as malicious
+openphish_feed,https://scotia-csausa-uat.castineapps.com/auth/login/local,Suspicious,Suspicious,yes,15 security vendors flag this URL as malicious
+openphish_feed,https://scotia-csausa-uat.castineapps.com/auth/login/?1=%2Fauth%2Flogin,Suspicious,Suspicious,yes,14 security vendors flag this URL as malicious
+openphish_feed,https://airbnb-next-mongodb.vercel.app/,Suspicious,Suspicious,yes,20 security vendors flag this URL as malicious
+openphish_feed,https://id1090.business-manage-agency.com/,Suspicious,Suspicious,yes,17 security vendors flag this URL as malicious
+openphish_feed,http://lovefive-facebook.blogspot.com/,Suspicious,Suspicious,yes,17 security vendors flag this URL as malicious
+openphish_feed,http://microsoftwordob.blogspot.com/,Suspicious,Suspicious,yes,16 security vendors flag this URL as malicious
+openphish_feed,http://idmsa.appleid-verify.cloud/,Suspicious,Suspicious,yes,16 security vendors flag this URL as malicious
+openphish_feed,http://appleid.appleid-verify.cloud/,Suspicious,Suspicious,yes,16 security vendors flag this URL as malicious
+openphish_feed,http://facebookloginreview.blogspot.com/,Suspicious,Suspicious,yes,17 security vendors flag this URL as malicious
+openphish_feed,http://ebay-phone-number.blogspot.com/,Suspicious,Suspicious,yes,20 security vendors flag this URL as malicious
+openphish_feed,http://facebook-alpha.blogspot.com/,Suspicious,Suspicious,yes,17 security vendors flag this URL as malicious
+openphish_feed,http://ly-facebook.blogspot.com/,Suspicious,Suspicious,yes,18 security vendors flag this URL as malicious
+openphish_feed,http://xfinityteamhelper.weebly.com/,Suspicious,Suspicious,yes,20 security vendors flag this URL as malicious
+openphish_feed,http://berbagi-facebook.blogspot.com/,Suspicious,Suspicious,yes,19 security vendors flag this URL as malicious
+openphish_feed,http://teachschool.up.railway.app/wp-content/plugins/Seurnation/seur/page/index.php/,Suspicious,Suspicious,yes,18 security vendors flag this URL as malicious
+openphish_feed,http://facebook-rus.blogspot.com/,Suspicious,Suspicious,yes,17 security vendors flag this URL as malicious
+openphish_feed,http://facebookloginpage2.blogspot.com/,Suspicious,Suspicious,yes,19 security vendors flag this URL as malicious
+openphish_feed,http://facebooklogincc.blogspot.com/,Suspicious,Suspicious,yes,20 security vendors flag this URL as malicious
+openphish_feed,http://instagramlogin99.blogspot.com/,Suspicious,Suspicious,yes,20 security vendors flag this URL as malicious
+openphish_feed,http://instagram-login.hashnode.dev/,Suspicious,Suspicious,yes,13 security vendors flag this URL as malicious

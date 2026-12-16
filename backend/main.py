@@ -28,7 +28,6 @@ class AnalyzeRequest(BaseModel):
 
 class AnalyzeResponse(BaseModel):
     url: str
-    score: int
     verdict: str
     reasons: list[str]
 
@@ -37,9 +36,4 @@ class AnalyzeResponse(BaseModel):
 def analyze_endpoint(request: AnalyzeRequest) -> AnalyzeResponse:
     log.info("Analyzing URL: %s", request.url)
     result = analyze_url(request.url, cache=FeedCache())
-    return AnalyzeResponse(
-        url=request.url,
-        score=result.score,
-        verdict=result.verdict,
-        reasons=list(result.reasons),
-    )
+    return AnalyzeResponse(url=request.url, verdict=result.verdict, reasons=list(result.reasons))

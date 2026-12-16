@@ -13,26 +13,25 @@ def fake_analysis(monkeypatch):
     monkeypatch.setattr(main, "FeedCache", lambda: None)
     monkeypatch.setattr(
         main, "analyze_url",
-        lambda url, cache=None: RiskResult(0, "Safe", ("No risk signals found.",)),
+        lambda url, cache=None: RiskResult("Safe", ("No risk signals found.",)),
     )
 
 
-def test_valid_url_returns_response():
+def test_valid_url_returns_verdict():
     response = client.post("/api/analyze/url", json={"url": "https://example.com"})
     assert response.status_code == 200
     body = response.json()
     assert body["url"] == "https://example.com"
     assert body["verdict"] == "Safe"
-    assert body["score"] == 0
+    assert "score" not in body
 
 
 def test_result_comes_from_analysis(monkeypatch):
     monkeypatch.setattr(
         main, "analyze_url",
-        lambda url, cache=None: RiskResult(100, "Suspicious", ("URLhaus lists this URL",)),
+        lambda url, cache=None: RiskResult("Suspicious", ("URLhaus lists this URL",)),
     )
     body = client.post("/api/analyze/url", json={"url": "https://bad.example"}).json()
-    assert body["score"] == 100
     assert body["verdict"] == "Suspicious"
     assert body["reasons"] == ["URLhaus lists this URL"]
 

@@ -1,79 +1,77 @@
-"""Phase 6: combine the signals into a 0-100 score and a verdict.
+"""Tier-based verdicts. Threats are ranked, not numbered.
 
-WEIGHTS are the accepted table. If the guide changes a value, change it here
-and in the matching test in tests/test_scoring.py.
+High   : strong evidence of impersonation
+Medium : suspicious structure
+Low    : weak signals, common on legitimate sites
+
+Rules, in order:
+  a feed listing, or any High signal          -> Suspicious
+  two or more Medium signals                  -> Suspicious
+  one Medium signal                           -> Caution
+  two or more Low signals                     -> Caution
+  one Low signal, or no signals               -> Safe
+  no feed could answer: Safe becomes Caution  (never Safe when unchecked)
 """
 from dataclasses import dataclass
-from typing import Iterable
 
 from backend.feeds import LISTED, UNKNOWN, FeedVerdict
 from backend.tls_checks import TLSResult
 from backend.url_checks import CheckResult
 
-WEIGHTS = {
-    "tls_invalid": 40,
-    "typosquatting": 35,
-    "combosquatting": 30,
-    "raw_ip": 25,
-    "at_symbol": 25,
-    "plain_http": 15,
-    "subdomains": 10,
-    "hyphens": 10,
-    "tls_unknown": 5,
-}
-FEED_LISTED_SCORE = 100
-UNKNOWN_FEED_FLOOR = 20  # added rule: if no feed could answer, the verdict is never Safe
-SAFE_MAX = 19
-CAUTION_MAX = 49
-MAX_SCORE = 100
+SAFE, CAUTION, SUSPICIOUS = "Safe", "Caution", "Suspicious"
+
+HIGH = {"tls_invalid", "typosquatting", "combosquatting"}
+MEDIUM = {"raw_ip", "at_symbol"}
+LOW = {"plain_http", "subdomains", "hyphens", "tls_unknown"}
+
+NO_FEED_REASON = "No threat feed could answer, so the site could not be checked against known phishing lists."
+NO_SIGNALS = "No risk signals found."
 
 
 @dataclass(frozen=True)
 class RiskResult:
-    score: int
     verdict: str
     reasons: tuple
 
 
-def verdict_for(score: int) -> str:
-    if score <= SAFE_MAX:
-        return "Safe"
-    if score <= CAUTION_MAX:
-        return "Caution"
-    return "Suspicious"
-
-
-def score_signals(
-    structure: Iterable[CheckResult],
-    lookalike: Iterable[CheckResult],
-    tls: TLSResult,
-    feed: FeedVerdict,
-) -> RiskResult:
-    reasons = []
-    points = 0
-
-    if feed.status == LISTED:
-        points = FEED_LISTED_SCORE
-        reasons.append(feed.reason)
-
-    for check in list(structure) + list(lookalike):
-        if check.flagged:
-            points += WEIGHTS[check.name]
-            reasons.append(check.reason)
-
+def _signals(structure, lookalike, tls: TLSResult):
+    """Return (name, reason) for every flagged signal."""
+    found = [(check.name, check.reason) for check in list(structure) + list(lookalike) if check.flagged]
     if tls.status == "invalid":
-        points += WEIGHTS["tls_invalid"]
-        reasons.append(tls.reason)
+        found.append(("tls_invalid", tls.reason))
     elif tls.status == "unknown":
-        points += WEIGHTS["tls_unknown"]
-        reasons.append(tls.reason)
+        found.append(("tls_unknown", tls.reason))
+    return found
+
+
+def score_signals(structure, lookalike, tls: TLSResult, feed: FeedVerdict) -> RiskResult:
+    signals = _signals(structure, lookalike, tls)
+    high = [reason for name, reason in signals if name in HIGH]
+    medium = [reason for name, reason in signals if name in MEDIUM]
+    low = [reason for name, reason in signals if name in LOW]
+
+    listed = feed.status == LISTED
+    if listed or high:
+        verdict = SUSPICIOUS
+    elif len(medium) >= 2:
+        verdict = SUSPICIOUS
+    elif len(medium) == 1:
+        verdict = CAUTION
+    elif len(low) >= 2:
+        verdict = CAUTION
+    else:
+        verdict = SAFE
+
+    reasons = []
+    if listed:
+        reasons.append(feed.reason)
+    reasons += high + medium + low
 
     if feed.status == UNKNOWN:
-        reasons.append("No threat feed could answer, so the site could not be checked against known phishing lists.")
-        points = max(points, UNKNOWN_FEED_FLOOR)
+        reasons.append(NO_FEED_REASON)
+        if verdict == SAFE:
+            verdict = CAUTION
 
-    score = min(points, MAX_SCORE)
     if not reasons:
-        reasons.append("No risk signals found.")
-    unique_reasons = tuple(dict.fromkeys(reasons))  # remove duplicates, keep order
-    return RiskResult(score, verdict_for(score), unique_reasons)
+        reasons.append(NO_SIGNALS)
+    return RiskResult(verdict, tuple(dict.fromkeys(reasons)))
